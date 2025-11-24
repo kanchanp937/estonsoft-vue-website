@@ -1,0 +1,60 @@
+/* Hero.css - Shared hero styles for all service sub-pages */
+.services-sub-pages-container {
+  width: 100%;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.service-sub-page-highlight-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-sub-page-vector-highlight {
+  display: flex;
+  align-items: center;
+}
+
+.service-sub-page-highlight-text {
+  color: #a7f46a;
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+
+.services-sub-pages-hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.services-sub-pages-hero-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.services-sub-pages-hero-paragraph {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .services-sub-pages-hero-heading {
+    font-size: 2rem;
+  }
+
+  .services-sub-pages-hero-paragraph {
+    font-size: 1rem;
+  }
+}

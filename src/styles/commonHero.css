@@ -1,0 +1,79 @@
+/* commonHero.css - Common hero section styles */
+.hero-container {
+  width: 100%;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 2rem;
+}
+
+.hero-highlight-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-vector-highlight {
+  display: flex;
+  align-items: center;
+}
+
+.hero-highlight-text {
+  color: #a7f46a;
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+
+.hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.hero-paragraph {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.hero-breadcrumb a {
+  color: #a7f46a;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hero-breadcrumb a:hover {
+  color: #92d858;
+}
+
+@media (max-width: 768px) {
+  .hero-heading {
+    font-size: 2rem;
+  }
+
+  .hero-paragraph {
+    font-size: 1rem;
+  }
+}
