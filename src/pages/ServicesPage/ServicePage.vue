@@ -1,16 +1,17 @@
 <template>
   <div
-    :class="['service-page-container', { visible: isVisible }]"
+    id="services-hero"
+    :class="['hero-container', 'services-hero-container', { visible: isVisible }]"
     :style="{
       opacity: isVisible ? 1 : 0,
-      transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.98)',
-      transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1)'
+      transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+      transition: 'all 0.8s ease-out'
     }"
   >
     <DashboardHeader :activeLink="activeLink" @update:activeLink="activeLink = $event" />
     <div class="Group-Service-page-hero">
-      <div class="service-page-highlight-wrapper">
-        <div class="service-page-vector-highlight">
+      <div class="hero-highlight-wrapper">
+        <div class="hero-vector-highlight">
           <svg
             width="26"
             height="30"
@@ -25,18 +26,16 @@
             />
           </svg>
         </div>
-
-        <div class="service-page-highlight-text">
+        <div class="hero-highlight-text">
           Empower your business with Expert Services
         </div>
       </div>
-
-      <div class="service-page-hero-content">
-        <h1 class="service-page-hero-heading">
+      <div class="hero-content">
+        <h1 class="hero-heading">
           Solution that drive success
         </h1>
-        <p class="service-page-hero-paragraph">
-          From strategy to execution, our team delivers tailored solutiotns to help you scale, innovate, and lead your industry.
+        <p class="hero-paragraph">
+          From strategy to execution, our team delivers tailored solutions to help you scale, innovate, and lead your industry.
         </p>
       </div>
     </div>
@@ -46,6 +45,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import DashboardHeader from '../../components/DashboardHeader.vue'
+import '../../styles/commonHero.css'
 
 const activeLink = ref('#Services')
 const isVisible = ref(false)
@@ -64,5 +64,3 @@ onUnmounted(() => {
   }
 })
 </script>
-
-<style scoped src="./ServicePage.css"></style>

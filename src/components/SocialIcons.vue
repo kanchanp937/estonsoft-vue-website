@@ -114,8 +114,9 @@ const finalColor = computed(() => props.iconColor || fallbackColor.value)
 <style scoped>
 .social-icons {
   display: flex;
-  gap: 1rem;
+  gap: 12px;
   align-items: center;
+  z-index: 10;
 }
 
 .social-row {
@@ -127,14 +128,77 @@ const finalColor = computed(() => props.iconColor || fallbackColor.value)
 }
 
 .social-link {
-  transition: all 0.3s ease;
+  color: inherit;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-link :deep(svg) {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
 }
 
 .social-link:hover {
   opacity: 0.7;
   transform: scale(1.1);
+}
+
+/* Tablet styles */
+@media screen and (max-width: 768px) and (min-width: 481px) {
+  .social-icons {
+    gap: 6px;
+  }
+
+  .social-link {
+    width: 32px;
+    height: 32px;
+  }
+
+  .social-link :deep(svg) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Mobile-Specific Styles */
+@media screen and (max-width: 480px) {
+  .social-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .social-column {
+    flex-direction: column;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+  }
+
+  .social-link :deep(svg) {
+    width: 20px;
+    height: 20px;
+    color: #fff;
+  }
+
+  .social-link:hover {
+    color: #A7F46A;
+  }
+
+  .social-link:hover :deep(svg) {
+    color: #A7F46A;
+  }
 }
 </style>

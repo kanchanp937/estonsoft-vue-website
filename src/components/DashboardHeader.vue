@@ -1,25 +1,112 @@
 <template>
   <header class="dashboard-header">
-    <div class="header-center">
-      <div class="left-section">
-        <div class="logo-container">
-          <RouterLink to="/">
-            <img :src="estonsoft" alt="Logo" class="logo" />
-          </RouterLink>
-        </div>
+    <!-- Logo Section -->
+    <div class="header-left">
+      <div class="logo-container">
+        <RouterLink to="/">
+          <img :src="estonsoft" alt="Logo" class="logo" />
+        </RouterLink>
       </div>
     </div>
 
-    <div class="right-icons">
+    <!-- Desktop Navigation -->
+    <nav v-if="!isMobile" :class="['nav-links']">
+      <div
+        v-for="section in sections"
+        :key="section.path"
+        :class="['nav-item', { 'has-dropdown': section.name === 'Technology' }]"
+        @mouseleave="handleMouseLeave(section)"
+        @mouseenter="handleMouseEnter(section)"
+      >
+        <div
+          class="nav-link-wrapper"
+          @click="handleNavClick($event, section)"
+          :style="{ cursor: section.name === 'Technology' ? 'pointer' : undefined }"
+        >
+          <span
+            v-if="section.name === 'Technology'"
+            :class="['nav-link', { active: (technologyDropdownOpen && !isMobile) || (isMobile && mobileTechMenuOpen), bold: true }]"
+          >
+            {{ section.name }}
+          </span>
+          <RouterLink
+            v-else
+            :to="section.path"
+            :class="['nav-link', { active: currentPath === section.path }]"
+          >
+            {{ section.name }}
+          </RouterLink>
+        </div>
+        <!-- Technology Tab Dropdown - Desktop -->
+        <Teleport v-if="section.name === 'Technology' && technologyDropdownOpen && !isMobile" to="body">
+          <div class="dropdown-menu technology-dropdown-menu">
+            <div class="newheader-submenu-list">
+              <div
+                v-for="(service, sIdx) in technologyMenuData[0].dropdown"
+                :key="service.title"
+                :class="['newheader-submenu-title', { active: openTechSub === sIdx }]"
+                @mouseenter="openTechSub = sIdx"
+                @click="navigateToTech(service.title)"
+                style="cursor: pointer"
+                tabindex="0"
+              >
+                {{ service.title }}
+              </div>
+            </div>
+            <div v-if="openTechSub !== null" class="newheader-tech-multicol">
+              <div class="newheader-tech-col">
+                <div class="newheader-tech-col-title">Offered Services</div>
+                <ul class="newheader-tech-list">
+                  <li
+                    v-for="srv in technologyMenuData[0].dropdown[openTechSub].offeredServices"
+                    :key="srv.label"
+                    class="newheader-tech-list-item"
+                    @click="navigateToService(technologyMenuData[0].dropdown[openTechSub].title, 'services')"
+                    style="cursor: pointer"
+                  >
+                    <span class="newheader-tech-icon">
+                      <img v-if="srv.isSvg && typeof srv.icon === 'string'" :src="srv.icon" :alt="srv.label" style="width: 20px; height: 20px; vertical-align: middle; display: inline-block" />
+                      <component v-else :is="srv.icon" />
+                    </span> {{ srv.label }}
+                  </li>
+                </ul>
+              </div>
+              <div class="newheader-tech-col">
+                <div class="newheader-tech-col-title">Tech Stack</div>
+                <ul class="newheader-tech-list">
+                  <li
+                    v-for="tech in technologyMenuData[0].dropdown[openTechSub].techStack"
+                    :key="tech.label"
+                    class="newheader-tech-list-item"
+                    @click="navigateToService(technologyMenuData[0].dropdown[openTechSub].title, 'techStack')"
+                    style="cursor: pointer"
+                  >
+                    <span class="newheader-tech-icon">
+                      <img :src="tech.image" :alt="tech.label" style="width: 20px; height: 20px; vertical-align: middle; display: inline-block" />
+                    </span> {{ tech.label }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Teleport>
+      </div>
+    </nav>
+
+    <!-- Right Section: Social Icons + Mobile Menu -->
+    <div class="header-right">
       <div class="social-icons-wrapper">
-        <SocialIcons direction="column" :iconColor="iconColor" />
+        <SocialIcons direction="row" :iconColor="iconColor" />
       </div>
       <div class="mobile-menu-wrapper" :style="{ color: finalColor }">
         <div class="menu-toggle mobile-only" @click="toggleMenu">
           <component :is="menuOpen ? CloseIcon : MenuIcon" />
         </div>
-        <!-- Mobile menu overlay -->
-        <div v-if="menuOpen && isMobile" class="mobile-tech-dropdown-overlay">
+      </div>
+    </div>
+
+    <!-- Mobile menu overlay -->
+    <div v-if="menuOpen && isMobile" class="mobile-tech-dropdown-overlay">
           <div class="mobile-tech-dropdown">
             <div class="mobile-tech-header">
               <div class="mobile-tech-header-left">
@@ -120,91 +207,6 @@
               </div>
             </div>
           </div>
-        </div>
-        <!-- Desktop nav -->
-        <nav v-else :class="['nav-links', { open: menuOpen }]">
-          <div
-            v-for="section in sections"
-            :key="section.path"
-            :class="['nav-item', { 'has-dropdown': section.name === 'Technology' }]"
-            @mouseleave="handleMouseLeave(section)"
-            @mouseenter="handleMouseEnter(section)"
-          >
-            <div
-              class="nav-link-wrapper"
-              @click="handleNavClick($event, section)"
-              :style="{ cursor: section.name === 'Technology' ? 'pointer' : undefined }"
-            >
-              <span
-                v-if="section.name === 'Technology'"
-                :class="['nav-link', { active: (technologyDropdownOpen && !isMobile) || (isMobile && mobileTechMenuOpen), bold: true }]"
-              >
-                {{ section.name }}
-              </span>
-              <RouterLink
-                v-else
-                :to="section.path"
-                :class="['nav-link', { active: currentPath === section.path }]"
-              >
-                {{ section.name }}
-              </RouterLink>
-            </div>
-            <!-- Technology Tab Dropdown - Desktop -->
-            <Teleport v-if="section.name === 'Technology' && technologyDropdownOpen && !isMobile" to="body">
-              <div class="dropdown-menu technology-dropdown-menu">
-                <div class="newheader-submenu-list">
-                  <div
-                    v-for="(service, sIdx) in technologyMenuData[0].dropdown"
-                    :key="service.title"
-                    :class="['newheader-submenu-title', { active: openTechSub === sIdx }]"
-                    @mouseenter="openTechSub = sIdx"
-                    @click="navigateToTech(service.title)"
-                    style="cursor: pointer"
-                    tabindex="0"
-                  >
-                    {{ service.title }}
-                  </div>
-                </div>
-                <div v-if="openTechSub !== null" class="newheader-tech-multicol">
-                  <div class="newheader-tech-col">
-                    <div class="newheader-tech-col-title">Offered Services</div>
-                    <ul class="newheader-tech-list">
-                      <li
-                        v-for="srv in technologyMenuData[0].dropdown[openTechSub].offeredServices"
-                        :key="srv.label"
-                        class="newheader-tech-list-item"
-                        @click="navigateToService(technologyMenuData[0].dropdown[openTechSub].title, 'services')"
-                        style="cursor: pointer"
-                      >
-                        <span class="newheader-tech-icon">
-                          <img v-if="srv.isSvg && typeof srv.icon === 'string'" :src="srv.icon" :alt="srv.label" style="width: 20px; height: 20px; vertical-align: middle; display: inline-block" />
-                          <component v-else :is="srv.icon" />
-                        </span> {{ srv.label }}
-                      </li>
-                    </ul>
-                  </div>
-                  <div class="newheader-tech-col">
-                    <div class="newheader-tech-col-title">Tech Stack</div>
-                    <ul class="newheader-tech-list">
-                      <li
-                        v-for="tech in technologyMenuData[0].dropdown[openTechSub].techStack"
-                        :key="tech.label"
-                        class="newheader-tech-list-item"
-                        @click="navigateToService(technologyMenuData[0].dropdown[openTechSub].title, 'techStack')"
-                        style="cursor: pointer"
-                      >
-                        <span class="newheader-tech-icon">
-                          <img :src="tech.image" :alt="tech.label" style="width: 20px; height: 20px; vertical-align: middle; display: inline-block" />
-                        </span> {{ tech.label }}
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </Teleport>
-          </div>
-        </nav>
-      </div>
     </div>
   </header>
 </template>
@@ -671,25 +673,27 @@ onUnmounted(() => {
   height: 50px;
   transform: rotate(-0deg);
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
   padding: 0;
   z-index: 999;
   background-color: transparent;
   color: white;
-  flex-wrap: wrap;
-  gap: 4rem;
+  flex-wrap: nowrap;
+  gap: 2rem;
 }
 
-.header-center {
+.header-left {
   display: flex;
   align-items: center;
-  gap: 40px;
+  flex-shrink: 0;
 }
 
-.left-section {
+.header-right {
   display: flex;
   align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
 }
 
 .logo-container {
@@ -706,6 +710,9 @@ onUnmounted(() => {
 .nav-links {
   display: flex;
   gap: 48px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
 }
 
 .nav-links a {
@@ -792,17 +799,16 @@ onUnmounted(() => {
   color: #000;
 }
 
-/* Right-side icons and menu */
-.right-icons {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
+/* Social icons wrapper */
 .social-icons-wrapper {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.mobile-menu-wrapper {
+  display: flex;
+  align-items: center;
 }
 
 .menu-toggle {
@@ -1213,17 +1219,9 @@ onUnmounted(() => {
     z-index: 1000;
   }
 
-  .header-center {
+  .header-left {
     display: flex;
     align-items: flex-start;
-    gap: 0;
-    align-self: flex-start;
-  }
-
-  .left-section {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
     align-self: flex-start;
   }
 
@@ -1232,7 +1230,11 @@ onUnmounted(() => {
     width: auto;
   }
 
-  .right-icons {
+  .nav-links {
+    display: none;
+  }
+
+  .header-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -1565,17 +1567,9 @@ onUnmounted(() => {
     z-index: 1000;
   }
 
-  .header-center {
+  .header-left {
     display: flex;
     align-items: center;
-    gap: 0;
-    align-self: center;
-  }
-
-  .left-section {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
     align-self: center;
   }
 
@@ -1583,7 +1577,11 @@ onUnmounted(() => {
     height: 45px;
   }
 
-  .right-icons {
+  .nav-links {
+    display: none;
+  }
+
+  .header-right {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1591,7 +1589,6 @@ onUnmounted(() => {
     gap: 8px;
     justify-content: center;
     margin-left: auto;
-    /* position: relative; */
   }
 
   .social-icons-wrapper {
