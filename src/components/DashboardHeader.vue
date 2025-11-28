@@ -39,7 +39,7 @@
         </div>
         <!-- Technology Tab Dropdown - Desktop -->
         <Teleport v-if="section.name === 'Technology' && technologyDropdownOpen && !isMobile" to="body">
-          <div class="dropdown-menu technology-dropdown-menu">
+          <div class="dropdown-menu technology-dropdown-menu" @mouseenter="handleDropdownEnter" @mouseleave="handleDropdownLeave">
             <div class="newheader-submenu-list">
               <div
                 v-for="(service, sIdx) in technologyMenuData[0].dropdown"
@@ -632,6 +632,20 @@ const handleMouseEnter = (section) => {
     technologyDropdownOpen.value = true
     openTechSub.value = 0
   }
+}
+
+const handleDropdownEnter = () => {
+  if (dropdownCloseTimeout.value) {
+    clearTimeout(dropdownCloseTimeout.value)
+    dropdownCloseTimeout.value = null
+  }
+}
+
+const handleDropdownLeave = () => {
+  dropdownCloseTimeout.value = setTimeout(() => {
+    technologyDropdownOpen.value = false
+    openTechSub.value = null
+  }, 500)
 }
 
 const handleNavClick = (e, section) => {
